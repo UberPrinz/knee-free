@@ -44,7 +44,8 @@ export function validateConfig(config) {
 
 export async function loadConfig() {
   try {
-    const response = await fetch('/config.json')
+    const basePath = import.meta.env.BASE_URL || '/'
+    const response = await fetch(`${basePath}config.json`)
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)
     }
