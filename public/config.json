@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "basic": {
+    "title": "老婆,情人节快乐!",
+    "partnerName": "琛宝",
+    "occasion": "情人节",
+    "date": "2024-02-14"
+  },
+  "theme": {
+    "name": "sweet-pink"
+  },
+  "modules": {
+    "lottery": {
+      "enabled": true,
+      "order": 1,
+      "config": {
+        "title": "点击礼盒,开启惊喜",
+        "subtitle": "没来得及准备礼物,想把运气交给你",
+        "allowRetry": true,
+        "guaranteedWin": {
+          "enabled": true,
+          "afterAttempts": 3,
+          "prizeId": 1
+        },
+        "prizes": [
+          {
+            "id": 1,
+            "name": "¥5200 现金红包",
+            "desc": "520,就是我对你最直接的爱!",
+            "icon": "🧧",
+            "weight": 60
+          },
+          {
+            "id": 2,
+            "name": "¥10000 巨额红包",
+            "desc": "哇!欧气爆发!老婆你太旺夫了!",
+            "icon": "💰",
+            "weight": 13
+          },
+          {
+            "id": 3,
+            "name": "10克 黄金金条",
+            "desc": "情比金坚,不仅好看还能保值!",
+            "icon": "🧈",
+            "weight": 13
+          },
+          {
+            "id": 4,
+            "name": "iPhone 17 Pro",
+            "desc": "最新款钛金属!记录宝宝和你的最美瞬间 📱",
+            "icon": "📱",
+            "weight": 7
+          },
+          {
+            "id": 5,
+            "name": "老公全天带娃券",
+            "desc": "放假一天!带娃、喂奶、换尿布我全包,你去浪!",
+            "icon": "👶",
+            "weight": 7
+          }
+        ]
+      }
+    },
+    "timeline": {
+      "enabled": false
+    },
+    "coupons": {
+      "enabled": false
+    },
+    "quiz": {
+      "enabled": false
+    }
+  }
+}
