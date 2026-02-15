@@ -8,7 +8,7 @@ describe('configLoader', () => {
         version: '1.0',
         basic: {
           title: '情人节快乐',
-          partnerName: '琛宝'
+          partnerName: '亲爱的'
         },
         modules: {
           lottery: {

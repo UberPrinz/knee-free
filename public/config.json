@@ -2,7 +2,7 @@
   "version": "1.0",
   "basic": {
     "title": "老婆,情人节快乐!",
-    "partnerName": "琛宝",
+    "partnerName": "亲爱的",
     "occasion": "情人节",
     "date": "2024-02-14"
   },
@@ -62,13 +62,13 @@
       }
     },
     "timeline": {
-      "enabled": false
+      "enabled": true
     },
     "coupons": {
-      "enabled": false
+      "enabled": true
     },
     "quiz": {
-      "enabled": false
+      "enabled": true
     }
   }
 }

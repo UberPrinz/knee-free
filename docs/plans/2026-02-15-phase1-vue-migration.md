@@ -363,7 +363,7 @@ describe('configLoader', () => {
         version: '1.0',
         basic: {
           title: '情人节快乐',
-          partnerName: '琛宝'
+          partnerName: '亲爱的'
         },
         modules: {
           lottery: {
@@ -510,7 +510,7 @@ Create `config.example.json`:
   "version": "1.0",
   "basic": {
     "title": "老婆,情人节快乐!",
-    "partnerName": "琛宝",
+    "partnerName": "亲爱的",
     "occasion": "情人节",
     "date": "2024-02-14"
   },
@@ -1320,7 +1320,7 @@ import LotteryContainer from '@/components/lottery/LotteryContainer.vue'
 
 describe('LotteryContainer', () => {
   const mockConfig = {
-    title: '亲爱的琛宝,情人节快乐',
+    title: '亲爱的亲爱的,情人节快乐',
     subtitle: '没来得及准备礼物,想把运气交给你',
     allowRetry: true,
     prizes: [
@@ -1343,7 +1343,7 @@ describe('LotteryContainer', () => {
       }
     })
     
-    expect(wrapper.find('h1').text()).toBe('亲爱的琛宝,情人节快乐')
+    expect(wrapper.find('h1').text()).toBe('亲爱的亲爱的,情人节快乐')
     expect(wrapper.find('.subtitle').text()).toContain('没来得及准备礼物')
   })
   
@@ -1798,7 +1798,7 @@ Create `docs/CONFIGURATION.md`:
 {
   "basic": {
     "title": "老婆,情人节快乐!",
-    "partnerName": "琛宝",
+    "partnerName": "亲爱的",
     "occasion": "情人节",
     "date": "2024-02-14"
   }

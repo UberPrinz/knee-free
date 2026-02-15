@@ -8,7 +8,7 @@
 {
   "basic": {
     "title": "老婆,情人节快乐!",
-    "partnerName": "琛宝",
+    "partnerName": "亲爱的",
     "occasion": "情人节",
     "date": "2024-02-14"
   }
