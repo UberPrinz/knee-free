@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>老婆，情人节快乐！❤️</title>
+    <style>
+        /* --- CSS Reset & Base --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #d6336c;
+        }
+
+        /* --- Container --- */
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #c2255c;
+        }
+        
+        p.subtitle {
+            font-size: 1rem;
+            color: #862e9c;
+            margin-bottom: 30px;
+        }
+
+        /* --- The Gift Box Animation --- */
+        .gift-box-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-box-container:active {
+            transform: scale(0.95);
+        }
+
+        /* Simple CSS Gift Box */
+        .gift-box {
+            width: 100%;
+            height: 100%;
+            background: #ff6b6b;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .ribbon-vertical {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: #ffe3e3;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #ffe3e3;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shaking {
+            animation: shake 0.5s;
+            animation-iteration-count: infinite;
+        }
+
+        /* --- Button --- */
+        .btn-draw {
+            background: linear-gradient(45deg, #fa5252, #e64980);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(230, 73, 128, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .btn-draw:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* --- Result Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 85%;
+            max-width: 350px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .prize-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .prize-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #c2255c;
+            margin-bottom: 10px;
+        }
+
+        .prize-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn-close {
+            background: #e64980;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Confetti */
+        canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="container">
+        <h1>亲爱的琛宝，情人节快乐</h1>
+        <p class="subtitle">没来得及准备礼物，想把运气交给你<br>点击下方礼盒，看看你的专属惊喜！</p>
+        
+        <div class="gift-box-container" id="giftBox">
+            <div class="gift-box">
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+                🎁
+            </div>
+        </div>
+
+        <button class="btn-draw" id="drawBtn" onclick="startLottery()">点击开启惊喜</button>
+    </div>
+
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <span class="prize-icon" id="rIcon">✨</span>
+            <div class="prize-name" id="rName">中奖啦</div>
+            <div class="prize-desc" id="rDesc">描述文本</div>
+            <button class="btn-close" onclick="closeModal()">开心收下 ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 核心配置区 ---
+        const prizes = [
+            { 
+                id: 1, 
+                name: "¥5200 现金红包", 
+                desc: "520，就是我对你最直接的爱！", 
+                icon: "🧧", 
+                probability: 60 
+            },
+            { 
+                id: 2, 
+                name: "¥10000 巨额红包", 
+                desc: "哇！欧气爆发！老婆你太旺夫了！", 
+                icon: "💰", 
+                probability: 13 
+            },
+            { 
+                id: 3, 
+                name: "10克 黄金金条", 
+                desc: "情比金坚，不仅好看还能保值！", 
+                icon: "🧈", 
+                probability: 13 
+            },
+            { 
+                id: 4, 
+                name: "iPhone 17 Pro", 
+                desc: "最新款钛金属！记录宝宝和你的最美瞬间 📱", 
+                icon: "📱", 
+                probability: 7 
+            },
+            { 
+                id: 5, 
+                name: "老公全天带娃券", 
+                desc: "放假一天！带娃、喂奶、换尿布我全包，你去浪！", 
+                icon: "👶", 
+                probability: 7 
+            }
+        ];
+
+        // --- 抽奖逻辑 ---
+        let isDrawing = false;
+
+        function startLottery() {
+            if (isDrawing) return;
+            isDrawing = true;
+
+            const box = document.querySelector('.gift-box');
+            const btn = document.getElementById('drawBtn');
+            
+            // 1. UI 状态变更
+            box.classList.remove('gift-box'); // stop float
+            void box.offsetWidth; // trigger reflow
+            box.classList.add('gift-box');
+            box.classList.add('shaking'); // start shake
+            btn.disabled = true;
+            btn.innerText = "正在抽取好运...";
+
+            // 2. 计算结果 (Weighted Random)
+            const result = getLotteryResult();
+
+            // 3. 模拟等待时间 (2秒)
+            setTimeout(() => {
+                box.classList.remove('shaking');
+                showResult(result);
+                isDrawing = false;
+                btn.disabled = false;
+                btn.innerText = "再抽一次 (如果不满意的话?)";
+                fireConfetti();
+            }, 2000);
+        }
+
+        function getLotteryResult() {
+            const totalProb = prizes.reduce((sum, p) => sum + p.probability, 0);
+            let random = Math.random() * totalProb;
+            
+            for (const prize of prizes) {
+                if (random < prize.probability) {
+                    return prize;
+                }
+                random -= prize.probability;
+            }
+            return prizes[0]; // Fallback
+        }
+
+        function showResult(prize) {
+            document.getElementById('rIcon').innerText = prize.icon;
+            document.getElementById('rName').innerText = prize.name;
+            document.getElementById('rDesc').innerText = prize.desc;
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        // --- Confetti Effect ---
+        function fireConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const particleCount = 100;
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                    size: Math.random() * 10 + 5,
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let activeParticles = 0;
+
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    if (p.y < canvas.height) {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x, p.y, p.size, p.size);
+                        activeParticles++;
+                    }
+                });
+
+                if (activeParticles > 0) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
